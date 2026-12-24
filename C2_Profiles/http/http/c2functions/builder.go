@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	c2structs "github.com/MythicMeta/MythicContainer/c2_structs"
@@ -57,7 +58,7 @@ func writeC2JsonConfig(cfg *config) error {
 	return os.WriteFile(filepath.Join(".", "http", "c2_code", "config.json"), jsonBytes, 644)
 }
 
-const version = "2.0.2"
+const version = "2.0.3"
 
 var httpc2definition = c2structs.C2Profile{
 	Name:             "http",
@@ -280,10 +281,8 @@ RewriteCond %%{HTTP_USER_AGENT} "%s"`
 		}
 		if strings.HasPrefix(callbackHost.(string), "https") {
 			standardHttpsPorts := []int{443, 8443, 7443}
-			for _, port := range standardHttpsPorts {
-				if port == int(callbackPort.(float64)) {
-					return response
-				}
+			if slices.Contains(standardHttpsPorts, int(callbackPort.(float64))) {
+				return response
 			}
 			response.Success = true
 			response.Message = fmt.Sprintf("Callback port, %d, is unusual for https scheme", int(callbackPort.(float64)))
@@ -433,7 +432,7 @@ var httpc2parameters = []c2structs.C2Parameter{
 	{
 		Name:          "callback_port",
 		Description:   "Callback Port",
-		DefaultValue:  80,
+		DefaultValue:  443,
 		ParameterType: c2structs.C2_PARAMETER_TYPE_NUMBER,
 		Required:      false,
 		VerifierRegex: "^[0-9]+$",
@@ -441,7 +440,7 @@ var httpc2parameters = []c2structs.C2Parameter{
 	{
 		Name:          "killdate",
 		Description:   "Kill Date",
-		DefaultValue:  365,
+		DefaultValue:  180,
 		ParameterType: c2structs.C2_PARAMETER_TYPE_DATE,
 		Required:      false,
 	},

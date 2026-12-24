@@ -1,17 +1,15 @@
 {
     "instances": [
         {
-            "port": 80,
+            "port": 443,
             "key_path": "privkey.pem",
             "cert_path": "fullchain.pem",
             "debug": true,
-            "use_ssl": false,
+            "use_ssl": true,
             "ServerHeaders": {
                 "Cache-Control": "max-age=0, no-cache",
                 "Connection": "keep-alive",
-                "Content-Type": "application/javascript; charset=utf-8",
-                "Pragma": "no-cache",
-                "Server": "NetDNA-cache/2.2"
+                "Content-Type": "application/javascript; charset=utf-8"
             },
             "error_file_path": "",
             "error_status_code": 404,
